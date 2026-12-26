@@ -1,650 +1,208 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Domani Group | Accelerating Mission Insight</title>
-<meta name="description" content="Domani Group delivers mission-focused data engineering, AI/ML, and decision-ready analytics to the U.S. Federal Government and DoD. Builders of CLEAR — civilian pay analytics for the entire U.S. Air Force.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061b39">
+<title>Domani Group | Government Software and Analytics</title>
+<meta name="description" content="Domani Group builds software and analytics for government agencies. Explore Deleg8, our flagship app for data calls and approvals in your existing Microsoft O365 environment.">
 <link rel="canonical" href="https://domanigroup.ai/">
-<meta name="theme-color" content="#4A0E24">
-<meta property="og:title" content="Domani Group | Accelerating Mission Insight">
-<meta property="og:description" content="Mission-focused data & analytics for federal decision-makers. Builders of CLEAR — Civilian Labor Execution Analytics & Resourcing — for the U.S. Air Force.">
-<meta property="og:type" content="website">
 <meta property="og:url" content="https://domanigroup.ai/">
-<meta property="og:image" content="https://domanigroup.ai/logo-full.png">
-<link rel="icon" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Domani Group","url":"https://domanigroup.ai","logo":"https://domanigroup.ai/logo-full.png","email":"info@domanigroup.ai","slogan":"Accelerating Mission Insight","description":"Federal data and analytics consultancy serving the U.S. Federal Government and Department of Defense."}
-</script>
-<script>document.documentElement.classList.add('js');</script>
-<style>
-  :root{
-    --maroon:#6B1836;
-    --maroon-deep:#4A0E24;
-    --maroon-bright:#88254A;
-    --maroon-tint:#F7EFF2;
-    --navy:#1E3D66;
-    --navy-deep:#12294A;
-    --bg:#FFFFFF;
-    --wash:#F6F7F9;
-    --ink:#171922;
-    --muted:#5B6272;
-    --line:rgba(23,25,34,.08);
-    --line-strong:rgba(23,25,34,.16);
-    --display:'Archivo',system-ui,sans-serif;
-    --body:'Public Sans',system-ui,sans-serif;
-    --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',monospace;
-    --radius:4px;
-    --container:1120px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
-  ::selection{background:rgba(107,24,54,.14)}
-  a{color:inherit;text-decoration:none}
-  img{max-width:100%;display:block}
-  .container{max-width:var(--container);margin:0 auto;padding:0 24px}
-  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--maroon);color:#fff;padding:10px 18px;font-family:var(--mono);font-size:13px}
-  .skip:focus{left:16px;top:16px}
-  :focus-visible{outline:2px solid var(--maroon);outline-offset:3px;border-radius:2px}
-
-  /* ============ Chrome ============ */
-  .cred{background:var(--maroon-deep);color:rgba(255,255,255,.66);font-family:var(--mono);font-size:11px;letter-spacing:.1em}
-  .cred .container{display:flex;justify-content:space-between;align-items:center;height:36px}
-  .cred b{color:#fff;font-weight:500}
-
-  .nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
-  .nav.scrolled{box-shadow:0 10px 30px -20px rgba(23,25,34,.35)}
-  .nav .container{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
-  .wordmark{display:flex;align-items:center;gap:12px}
-  .wordmark img{height:36px;width:auto}
-  .wordmark b{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.13em;color:var(--maroon);white-space:nowrap}
-  .nav-links{display:flex;gap:32px;align-items:center}
-  .nav-links a{font-size:14.5px;font-weight:600;color:var(--muted);transition:color .2s}
-  .nav-links a:hover{color:var(--maroon)}
-
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px;padding:13px 26px;border-radius:var(--radius);border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s;white-space:nowrap}
-  .btn-solid{background:var(--maroon);color:#fff}
-  .btn-solid:hover{background:var(--maroon-bright);transform:translateY(-1px)}
-  .btn-ghost{border-color:var(--line-strong);color:var(--ink)}
-  .btn-ghost:hover{border-color:var(--maroon);color:var(--maroon)}
-  .btn-light{background:#fff;color:var(--maroon)}
-  .btn-light:hover{background:var(--maroon-tint);transform:translateY(-1px)}
-  .btn-sm{padding:10px 20px;font-size:14px}
-
-  .burger{display:none;background:none;border:1px solid var(--line-strong);border-radius:var(--radius);width:42px;height:42px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-  .burger span{display:block;width:18px;height:2px;background:var(--ink);transition:transform .25s,opacity .25s}
-  .menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .menu-open .burger span:nth-child(2){opacity:0}
-  .menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .mobile-menu{display:none;position:fixed;inset:0;z-index:99;background:var(--bg);padding:120px 24px 40px;flex-direction:column;gap:8px}
-  .menu-open .mobile-menu{display:flex}
-  .mobile-menu a{font-family:var(--display);font-size:26px;font-weight:700;padding:14px 0;border-bottom:1px solid var(--line)}
-  .mobile-menu .btn{margin-top:28px}
-  .menu-open{overflow:hidden}
-
-  /* ============ Type patterns ============ */
-  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--maroon)}
-  .eyebrow::before{content:"";width:26px;height:1px;background:var(--maroon)}
-  .section{padding:100px 0}
-  .section-head{max-width:640px;margin-bottom:56px}
-  h2.title{font-family:var(--display);font-weight:700;font-size:clamp(1.85rem,3.2vw,2.4rem);line-height:1.15;letter-spacing:-.02em;margin-top:18px}
-  .section-head p{color:var(--muted);margin-top:14px}
-
-  /* ============ Hero ============ */
-  .hero{position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.5;-webkit-mask-image:radial-gradient(110% 90% at 72% 4%,#000 20%,transparent 70%);mask-image:radial-gradient(110% 90% at 72% 4%,#000 20%,transparent 70%)}
-  .hero .container{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;padding-top:84px;padding-bottom:96px}
-  .flag{display:inline-flex;align-items:center;gap:11px;background:var(--bg);border:1px solid var(--line-strong);border-radius:100px;padding:7px 15px 7px 8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted);margin-bottom:28px;transition:border-color .2s,color .2s}
-  .flag .pill{background:var(--maroon);color:#fff;border-radius:100px;padding:3px 10px;font-size:9.5px;letter-spacing:.16em}
-  .flag b{color:var(--ink);font-weight:500}
-  .flag .arrow{transition:transform .2s}
-  .flag:hover{border-color:var(--maroon);color:var(--maroon)}
-  .flag:hover .arrow{transform:translateX(3px)}
-  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,5.4vw,4.15rem);line-height:1.04;letter-spacing:-.03em;margin:0 0 22px}
-  .hero h1 .dot{color:var(--maroon)}
-  .hero .lede{color:var(--muted);font-size:18px;max-width:500px}
-  .hero .lede strong{color:var(--ink);font-weight:600}
-  .hero-ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-
-  /* ============ Panel ============ */
-  .panel{background:var(--bg);border:1px solid var(--line-strong);border-top:3px solid var(--maroon);border-radius:var(--radius);box-shadow:0 30px 60px -34px rgba(23,25,34,.35)}
-  .panel-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
-  .panel-head .live{display:flex;align-items:center;gap:9px;color:var(--maroon)}
-  .live-dot{width:7px;height:7px;border-radius:50%;background:var(--maroon);box-shadow:0 0 0 0 rgba(107,24,54,.5);animation:pulse 2.2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(107,24,54,.4)}70%{box-shadow:0 0 0 9px rgba(107,24,54,0)}100%{box-shadow:0 0 0 0 rgba(107,24,54,0)}}
-  .panel-chart{padding:20px 14px 12px}
-  .panel-chart svg{width:100%;height:auto;display:block}
-  .chart-grid line{stroke:var(--line);stroke-width:1}
-  .chart-axis text{font-family:var(--mono);font-size:9px;fill:var(--muted);letter-spacing:.08em}
-  .chart-plan{fill:none;stroke:var(--navy);stroke-width:1.5;stroke-dasharray:5 6;opacity:.8}
-  .chart-plan-label{font-family:var(--mono);font-size:8.5px;fill:var(--navy);letter-spacing:.14em}
-  .chart-exec{fill:none;stroke:var(--maroon);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  .chart-fill{fill:url(#execgrad)}
-  .chart-today{stroke:rgba(107,24,54,.35);stroke-width:1;stroke-dasharray:2 4}
-  .chart-today-label{font-family:var(--mono);font-size:8.5px;fill:var(--maroon);letter-spacing:.12em}
-  .chart-endpoint{fill:var(--maroon)}
-  .chart-endlabel{font-family:var(--mono);font-size:10px;fill:var(--maroon);font-weight:500}
-  .panel-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-  .panel-stats div{padding:13px 18px;border-right:1px solid var(--line);font-family:var(--mono)}
-  .panel-stats div:last-child{border-right:none}
-  .panel-stats small{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
-  .panel-stats strong{font-size:14.5px;font-weight:500;color:var(--ink)}
-
-  /* ============ Proof ============ */
-  .proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0}
-  .proof .container{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 40px}
-  .proof-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;flex:none}
-  .proof-names{display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--ink);text-transform:uppercase}
-  .proof-names span{opacity:.8}
-  .proof-names .first{color:var(--maroon);opacity:1;font-weight:500}
-
-  /* ============ Capabilities ============ */
-  .cap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .card{position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:border-color .25s,transform .25s,box-shadow .25s}
-  .card::before{content:"";position:absolute;top:0;left:0;height:2px;width:100%;background:var(--maroon);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.5,0,.2,1)}
-  .card:hover{border-color:var(--line-strong);transform:translateY(-3px);box-shadow:0 24px 50px -34px rgba(23,25,34,.3)}
-  .card:hover::before{transform:scaleX(1)}
-  .chip{width:44px;height:44px;border-radius:var(--radius);background:var(--maroon-tint);color:var(--maroon);display:grid;place-items:center;margin-bottom:20px}
-  .card h3{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.015em;margin-bottom:10px}
-  .card p{color:var(--muted);font-size:15.5px}
-  .card-tags{margin-top:auto;padding-top:20px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted)}
-  .card-tags::before{content:"";display:block;width:100%;height:1px;background:var(--line);margin-bottom:14px}
-
-  /* ============ Approach ============ */
-  .approach{background:var(--wash);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .approach-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
-  .checklist{list-style:none;margin-top:34px}
-  .checklist li{display:flex;gap:15px;padding:15px 0;border-bottom:1px solid var(--line-strong);font-size:15.5px}
-  .checklist li:first-child{border-top:1px solid var(--line-strong)}
-  .checklist .ck{flex:none;width:18px;height:18px;margin-top:3px;color:var(--maroon)}
-  .lane-label{margin-bottom:34px}
-  .timeline{position:relative;padding-left:34px}
-  .timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--line-strong)}
-  .step{position:relative;padding:0 0 40px}
-  .step:last-child{padding-bottom:0}
-  .step::before{content:"";position:absolute;left:-32px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--wash);border:2px solid var(--maroon)}
-  .step-meta{display:flex;gap:16px;align-items:baseline;font-family:var(--mono);font-size:11px;letter-spacing:.18em}
-  .step-meta .num{color:var(--maroon)}
-  .step-meta .wk{color:var(--muted)}
-  .step h4{font-family:var(--display);font-weight:600;font-size:18px;margin:8px 0 7px;letter-spacing:-.01em}
-  .step p{color:var(--muted);font-size:15.5px;max-width:430px}
-
-  /* ============ Flagship ============ */
-  .flagship{position:relative;overflow:hidden;border-radius:var(--radius);color:#fff;background:linear-gradient(130deg,var(--navy-deep),var(--navy) 80%);padding:46px 48px;margin-bottom:20px}
-  .flagship::after{content:"";position:absolute;top:-140px;right:-120px;width:440px;height:440px;background:radial-gradient(circle,rgba(136,37,74,.38),transparent 62%);pointer-events:none}
-  .flagship-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center}
-  .fs-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#DFB4C4}
-  .fs-eyebrow .pill{background:var(--maroon);color:#fff;border-radius:100px;padding:3px 10px;font-size:9.5px;letter-spacing:.16em}
-  .flagship h3{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.6vw,1.95rem);line-height:1.12;letter-spacing:-.02em;margin-top:16px}
-  .flagship h3 em{font-style:normal;color:#DFB4C4}
-  .flagship .fs-body{color:rgba(255,255,255,.82);font-size:15.5px;margin-top:14px;max-width:540px}
-  .fs-spec{border-top:1px solid rgba(255,255,255,.16)}
-  .fs-spec div{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.16);align-items:baseline}
-  .fs-spec dt{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:rgba(255,255,255,.55)}
-  .fs-spec dd{font-size:14.5px;font-weight:600}
-
-  /* ============ Past performance ============ */
-  .perf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .perf{background:var(--bg);border:1px solid var(--line);border-left:2px solid var(--maroon);border-radius:var(--radius);padding:28px 30px;transition:border-color .25s,transform .25s,box-shadow .25s}
-  .perf:hover{border-left-color:var(--maroon-bright);transform:translateY(-3px);box-shadow:0 24px 50px -36px rgba(23,25,34,.3)}
-  .perf-tag{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--maroon);text-transform:uppercase}
-  .perf h3{font-family:var(--display);font-weight:600;font-size:19px;margin:11px 0 9px;letter-spacing:-.015em}
-  .perf p{color:var(--muted);font-size:15.5px}
-  .readiness{margin-top:52px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(90deg,var(--maroon-tint),var(--bg) 55%);display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:36px 40px;align-items:center}
-  .readiness h3{font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,2.1vw,1.55rem);letter-spacing:-.02em;line-height:1.3}
-  .readiness h3 b{color:var(--maroon)}
-  .readiness .r-note{color:var(--muted);font-size:15.5px}
-  .readiness .eyebrow{margin-bottom:12px}
-
-  /* ============ Leadership ============ */
-  .lead{border-top:1px solid var(--line)}
-  .lead-grid{display:grid;grid-template-columns:360px 1fr;gap:64px;align-items:start}
-  .lead-photo{position:relative;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;background:var(--wash)}
-  .lead-photo img{width:100%;height:100%;object-fit:cover}
-  .lead-photo .fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-family:var(--display);font-size:60px;font-weight:700;color:var(--maroon);letter-spacing:.06em}
-  .lead-photo.noimg .fallback{display:flex}
-  .lead-name{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.02em;margin-top:20px}
-  .lead-title{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--maroon);text-transform:uppercase;margin-top:6px}
-  .lead-bio .eyebrow{margin-bottom:24px}
-  .lead-bio p{color:var(--muted);margin-bottom:17px;font-size:16px}
-  .lead-bio p strong{color:var(--ink);font-weight:600}
-
-  /* ============ Contact ============ */
-  .contact{position:relative;overflow:hidden;text-align:center;padding:120px 0;background:linear-gradient(135deg,var(--maroon-deep),var(--maroon) 92%);color:#fff}
-  .contact::before{content:"";position:absolute;top:50%;right:-140px;width:480px;height:480px;transform:translateY(-50%);background:url('logo-mark-white.png') center/contain no-repeat;opacity:.06;pointer-events:none}
-  .contact .container{position:relative;z-index:1}
-  .contact .eyebrow{justify-content:center;color:#DFB4C4}
-  .contact .eyebrow::before{background:#DFB4C4}
-  .contact .eyebrow::after{content:"";width:26px;height:1px;background:#DFB4C4}
-  .contact h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.2vw,3.1rem);letter-spacing:-.025em;line-height:1.1;margin:20px auto 18px;max-width:740px}
-  .contact .sub{color:rgba(255,255,255,.82);max-width:580px;margin:0 auto;font-size:17px}
-  .contact-ctas{margin-top:38px}
-  .contact-mail{display:inline-block;margin-top:24px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:rgba(255,255,255,.75);border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:3px;transition:color .2s,border-color .2s}
-  .contact-mail:hover{color:#fff;border-color:#fff}
-
-  /* ============ Footer ============ */
-  footer{padding:60px 0 36px}
-  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:44px;border-bottom:1px solid var(--line)}
-  .foot-brand img{width:150px;height:auto}
-  .foot-brand p{color:var(--muted);font-size:14.5px;margin-top:20px;max-width:320px}
-  .foot-col h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:16px;font-weight:500}
-  .foot-col a{display:block;font-size:15px;padding:5px 0;transition:color .2s}
-  .foot-col a:hover{color:var(--maroon)}
-  .foot-col .mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--muted);margin-top:14px}
-  .foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted)}
-
-  /* ============ Motion ============ */
-  html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s ease}
-  html.js .reveal.in{opacity:1;transform:none}
-  html.js .chart-exec{transition:stroke-dashoffset 1.6s cubic-bezier(.5,0,.2,1)}
-  html.js .panel .chart-plan,html.js .panel .chart-fill,html.js .panel .chart-plan-label{opacity:0;transition:opacity .9s ease .3s}
-  html.js .panel.drawn .chart-plan{opacity:.8}
-  html.js .panel.drawn .chart-fill,html.js .panel.drawn .chart-plan-label{opacity:1}
-  html.js .panel .chart-endpoint,html.js .panel .chart-endlabel{opacity:0;transition:opacity .5s ease 1.7s}
-  html.js .panel.drawn .chart-endpoint,html.js .panel.drawn .chart-endlabel{opacity:1}
-
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    html.js .reveal{opacity:1;transform:none;transition:none}
-    html.js .chart-exec{transition:none}
-    html.js .panel .chart-plan{opacity:.8;transition:none}
-    html.js .panel .chart-fill,html.js .panel .chart-plan-label,
-    html.js .panel .chart-endpoint,html.js .panel .chart-endlabel{opacity:1;transition:none}
-    .live-dot{animation:none}
-    .btn,.card,.perf,.flag{transition:none}
-  }
-
-  /* ============ Responsive ============ */
-  @media (max-width:1000px){
-    .hero .container{grid-template-columns:1fr;gap:52px;padding-top:60px;padding-bottom:72px}
-    .approach-grid{grid-template-columns:1fr;gap:56px}
-    .flagship-inner{grid-template-columns:1fr;gap:32px}
-    .lead-grid{grid-template-columns:1fr;gap:40px}
-    .lead-photo{max-width:360px}
-    .foot-grid{grid-template-columns:1fr 1fr}
-  }
-  @media (max-width:760px){
-    .section{padding:72px 0}
-    .nav-links,.btn-nav{display:none}
-    .burger{display:flex}
-    .cap-grid,.perf-grid{grid-template-columns:1fr}
-    .flagship{padding:32px 26px}
-    .readiness{grid-template-columns:1fr;padding:28px 26px}
-    .panel-stats{grid-template-columns:1fr 1fr}
-    .panel-stats div:nth-child(2){border-right:none}
-    .panel-stats div:nth-child(3){border-top:1px solid var(--line);grid-column:1/-1}
-    .cred .container{justify-content:center}
-    .cred-left{display:none}
-    .foot-grid{grid-template-columns:1fr;gap:36px}
-    .contact{padding:92px 0}
-    .contact::before{display:none}
-  }
-</style>
+<meta property="og:site_name" content="Domani Group">
+<meta property="og:image" content="https://domanigroup.ai/domani-group.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Domani Group. Software and analytics for government">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Domani Group | Government Software and Analytics">
+<meta property="og:description" content="Domani Group builds software and analytics for government agencies. Explore Deleg8, our flagship app for data calls and approvals in your existing Microsoft O365 environment.">
+<meta property="og:type" content="website">
+<link rel="icon" href="./logo-mark.png" type="image/png">
+<link rel="preload" href="./archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./deleg8.webp" as="image">
+<link rel="stylesheet" href="./styles.css?v=472c263d6c">
+<script defer src="./main.js?v=b3c87046b7"></script>
+<noscript><style>
+  .mobile-toggle,.group,.chart-controls,.graph .point,.demo-body,#obligations,.budget-scale,#budget-hint{display:none}
+  .demo-shell noscript p{padding:0 24px 24px}
+  dialog:not([open]){display:none}
+</style></noscript>
 </head>
-<body>
+<body id="top" class="home-page">
 <a class="skip" href="#main">Skip to content</a>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="check" viewBox="0 0 24 24"><path d="M4 12.5 L9.5 18 L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</svg>
-
-<div class="cred">
-  <div class="container">
-    <span class="cred-left">DOMANI GROUP LLC</span>
-    <span>CAGE <b>07B65</b>&nbsp;&nbsp;·&nbsp;&nbsp;UEI <b>ELPXG3MZPMG3</b>&nbsp;&nbsp;·&nbsp;&nbsp;100% CLEARED U.S. TEAM</span>
-  </div>
-</div>
-
-<header class="nav">
-  <div class="container">
-    <a href="#top" class="wordmark" aria-label="Domani Group home">
-      <img src="logo-mark.png" alt="" width="240" height="133">
-      <b>DOMANI GROUP</b>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#capabilities">Capabilities</a>
-      <a href="#approach">Approach</a>
-      <a href="#performance">Past Performance</a>
-      <a href="#leadership">Leadership</a>
+<header class="main-header">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><filter id="domaniMark" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" result="paperCut" values="0 0 0 0 0.023529411764705882  0 0 0 0 0.10588235294117647  0 0 0 0 0.2235294117647059  0 -1.25 0 1.15 0"/><feColorMatrix in="SourceGraphic" result="redInk" values="0 0 0 0 0.39215686274509803  0 0 0 0 0.054901960784313725  0 0 0 0 0.18823529411764706  10 0 -10 0 -0.05"/><feComposite in="redInk" in2="paperCut" operator="atop"/></filter><filter id="deleg8Mark" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" result="blueInk" values="0 0 0 0 0.023529411764705882  0 0 0 0 0.10588235294117647  0 0 0 0 0.2235294117647059  -11 0 11 0 -0.86"/><feComposite in="blueInk" in2="SourceGraphic" operator="atop" result="shield"/><feColorMatrix in="SourceGraphic" result="redInk" values="0 0 0 0 0.39215686274509803  0 0 0 0 0.054901960784313725  0 0 0 0 0.18823529411764706  10 0 -10 0 -0.05"/><feComposite in="redInk" in2="shield" operator="atop"/></filter><filter id="whiteMark" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.4 -.6 -.3 1.23 0"/></filter></defs></svg>
+  <div class="wrap head-inner">
+    <a class="brand" href="./" aria-label="Domani Group home"><img src="./logo-mark.png" width="240" height="133" alt=""><span>Domani <em>Group</em></span></a>
+    <nav id="site-nav" aria-label="Main">
+      <div class="group">
+        <button class="nav-item " aria-expanded="false" aria-controls="products" type="button">Software <svg aria-hidden="true" class="icon down" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="drop" id="products" hidden>
+          <a href="./deleg8.html"><svg aria-hidden="true" class="icon grid" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Deleg8 overview</a>
+          <a href="./deleg8.html#financial"><svg aria-hidden="true" class="icon ledger" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18m-12 0v12m0-6h12"/></svg>Financial drills</a>
+          <a href="./#demo"><svg aria-hidden="true" class="icon workflow" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v5q0 2.5 2.5 2.5h5"/></svg>Interactive demo</a>
+          <a href="./Deleg8_Product_Brochure.pdf?v=bb29235031"><svg aria-hidden="true" class="icon report" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H4v20h16V8l-6-6Zm0 0v6h6M8 13h8m-8 4h6"/></svg>Product brochure (PDF)</a>
+        </div>
+      </div>
+      <a class="nav-item" href="./#capabilities">Capabilities</a>
+      <a class="nav-item " href="./past-performance.html">Past Performance</a>
+      <div class="group">
+        <button type="button" class="nav-item " aria-expanded="false" aria-controls="company-nav">Company <svg aria-hidden="true" class="icon down" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="drop" id="company-nav" hidden>
+          <a href="./company.html"><svg aria-hidden="true" class="icon building" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-6 10 6H2Zm0 12h20M5 12v6m5-6v6m4-6v6m5-6v6"/></svg>About Domani</a>
+          <a href="./company.html#leadership"><svg aria-hidden="true" class="icon team" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m1-17a4 4 0 0 1 0 8m0 2a6 6 0 0 1 5 6"/></svg>Leadership</a>
+          <a href="./company.html#contracting"><svg aria-hidden="true" class="icon report" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H4v20h16V8l-6-6Zm0 0v6h6M8 13h8m-8 4h6"/></svg>Contracting</a>
+          <a href="./Domani_Group_Capability_Statement.pdf?v=a1f10e3f4c"><svg aria-hidden="true" class="icon report" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H4v20h16V8l-6-6Zm0 0v6h6M8 13h8m-8 4h6"/></svg>Capability statement (PDF)</a>
+          <a href="mailto:info@domanigroup.ai?subject=General%20inquiry" aria-haspopup="dialog" data-open="contact"><svg aria-hidden="true" class="icon mail" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Contact us</a>
+        </div>
+      </div>
     </nav>
-    <a class="btn btn-solid btn-sm btn-nav" href="mailto:info@domanigroup.ai?subject=Discovery%20Call%20with%20Domani%20Group">Schedule a discovery call</a>
-    <button class="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="header-actions"><a class="btn nav-ask" href="mailto:info@domanigroup.ai?subject=Deleg8%20demonstration" data-open="demo" aria-haspopup="dialog">Request a demo</a><button aria-label="Open menu" aria-controls="site-nav" aria-expanded="false" class="mobile-toggle" type="button"><svg aria-hidden="true" class="icon menu" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="icon close" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
   </div>
 </header>
-
-<div class="mobile-menu">
-  <a href="#capabilities">Capabilities</a>
-  <a href="#approach">Approach</a>
-  <a href="#performance">Past Performance</a>
-  <a href="#leadership">Leadership</a>
-  <a href="#contact">Contact</a>
-  <a class="btn btn-solid" href="mailto:info@domanigroup.ai?subject=Discovery%20Call%20with%20Domani%20Group">Schedule a discovery call</a>
+<main id="main"><section class="hero">
+   <svg class="waves" aria-hidden="true" viewBox="0 0 1600 750" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="sweep" x1="0" x2="1" y1=".5" y2=".5">
+   <stop stop-color="white" stop-opacity="0"/>
+   <stop offset=".26" stop-color="white" stop-opacity=".13"/>
+   <stop offset=".54" stop-color="white" stop-opacity=".47"/>
+   <stop offset=".74" stop-color="white" stop-opacity=".19"/>
+   <stop offset=".88" stop-color="var(--maroon)"/>
+   <stop offset="1" stop-color="var(--maroon)"/>
+ </linearGradient>
+</defs>
+<g fill="none" stroke="url(#sweep)" stroke-width=".93">
+<path d="M-120 528 C 379 1095 598 465 899 361 S1445 145 1745 -11" /><path d="M-120 536 C 379 1088 598 470 899 366 S1445 137 1745 1" /><path d="M-120 544 C 379 1081 598 475 899 371 S1445 129 1745 13" /><path d="M-120 552 C 379 1074 598 480 899 376 S1445 121 1745 25" /><path d="M-120 560 C 379 1067 598 485 899 381 S1445 113 1745 37" /><path d="M-120 568 C 379 1060 598 490 899 386 S1445 105 1745 49" /><path d="M-120 576 C 379 1053 598 495 899 391 S1445 97 1745 61" /><path d="M-120 584 C 379 1046 598 500 899 396 S1445 89 1745 73" /><path d="M-120 592 C 379 1039 598 505 899 401 S1445 81 1745 85" /><path d="M-120 600 C 379 1032 598 510 899 406 S1445 73 1745 97" /><path d="M-120 608 C 379 1025 598 515 899 411 S1445 65 1745 109" /><path d="M-120 616 C 379 1018 598 520 899 416 S1445 57 1745 121" /><path d="M-120 624 C 379 1011 598 525 899 421 S1445 49 1745 133" /><path d="M-120 632 C 379 1004 598 530 899 426 S1445 41 1745 145" /><path d="M-120 640 C 379 997 598 535 899 431 S1445 33 1745 157" /><path d="M-120 648 C 379 990 598 540 899 436 S1445 25 1745 169" /><path d="M-120 656 C 379 983 598 545 899 441 S1445 17 1745 181" /><path d="M-120 664 C 379 976 598 550 899 446 S1445 9 1745 193" /><path d="M-120 672 C 379 969 598 555 899 451 S1445 1 1745 205" /><path d="M-120 680 C 379 962 598 560 899 456 S1445 -7 1745 217" /><path d="M-120 688 C 379 955 598 565 899 461 S1445 -15 1745 229" /><path d="M-120 696 C 379 948 598 570 899 466 S1445 -23 1745 241" /><path d="M-120 704 C 379 941 598 575 899 471 S1445 -31 1745 253" /><path d="M-120 712 C 379 934 598 580 899 476 S1445 -39 1745 265" /><path d="M-120 720 C 379 927 598 585 899 481 S1445 -47 1745 277" /><path d="M-120 728 C 379 920 598 590 899 486 S1445 -55 1745 289" /><path d="M-120 736 C 379 913 598 595 899 491 S1445 -63 1745 301" /><path d="M-120 744 C 379 906 598 600 899 496 S1445 -71 1745 313" /><path d="M-120 752 C 379 899 598 605 899 501 S1445 -79 1745 325" /><path d="M-120 760 C 379 892 598 610 899 506 S1445 -87 1745 337" /><path d="M-120 768 C 379 885 598 615 899 511 S1445 -95 1745 349" /><path d="M-120 776 C 379 878 598 620 899 516 S1445 -103 1745 361" /><path d="M-120 784 C 379 871 598 625 899 521 S1445 -111 1745 373" /><path d="M-120 792 C 379 864 598 630 899 526 S1445 -119 1745 385" /><path d="M-120 800 C 379 857 598 635 899 531 S1445 -127 1745 397" /><path d="M-120 808 C 379 850 598 640 899 536 S1445 -135 1745 409" /><path d="M-120 816 C 379 843 598 645 899 541 S1445 -143 1745 421" /><path d="M-120 824 C 379 836 598 650 899 546 S1445 -151 1745 433" /><path d="M-120 832 C 379 829 598 655 899 551 S1445 -159 1745 445" /><path d="M-120 840 C 379 822 598 660 899 556 S1445 -167 1745 457" /><path d="M-120 848 C 379 815 598 665 899 561 S1445 -175 1745 469" /><path d="M-120 856 C 379 808 598 670 899 566 S1445 -183 1745 481" /><path d="M-120 864 C 379 801 598 675 899 571 S1445 -191 1745 493" /><path d="M-120 872 C 379 794 598 680 899 576 S1445 -199 1745 505" /><path d="M-120 880 C 379 787 598 685 899 581 S1445 -207 1745 517" />
+</g></svg>
+   <div class="wrap hero-in">
+     <div class="hero-copy">
+       <h1>Software and <br>analytics for <br>government</h1>
+       <p>Domani Group’s flagship app, <strong>Deleg8</strong>, helps federal teams run data calls, review funding requests, and track approvals, all within the existing <span class="suite-name">Microsoft O365</span> environment.</p>
+       <div class="actions"><a class="btn primary" href="./deleg8.html">Explore Deleg8</a><a class="watch" href="./deleg8.mp4?v=0e73a3d3e7" data-film aria-haspopup="dialog"><svg aria-hidden="true" class="icon play" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" stroke-width="1" fill="currentColor"/></svg>Watch overview <span>1:00</span></a></div>
+     </div>
+     <div class="board-frame"><div class="board" role="region" aria-label="Interactive Deleg8 budget preview">
+  <div class="board-brand"><span class="app-logo" role="img" aria-label="Deleg8">
+  <svg class="shield" viewBox="286 48 228 261" aria-hidden="true"><image href="./deleg8.webp" width="800" height="538"/></svg>
+  <svg class="logotype" viewBox="211 311 378 122" aria-hidden="true"><image href="./deleg8.webp" width="800" height="538"/></svg>
+</span><span class="sample">Sample data</span></div>
+  <div class="board-content">
+  <div class="board-title"><h2>Quarterly budget</h2><div class="chart-controls" role="group" aria-label="Budget view">
+    <button type="button" aria-pressed="true" aria-controls="v-trend" title="Funding over time" aria-label="Funding over time"><svg width="19" height="19" viewBox="0 0 24 24" stroke-width="1.9" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v16h18M6 15l5-6 4 3 6-7"/></svg></button><button type="button" aria-pressed="false" aria-controls="v-bars" title="Amounts by category" aria-label="Amounts by category"><svg aria-hidden="true" class="icon chart" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h17M9 15V9m5 6V5m5 10v-4"/></svg></button><button type="button" aria-pressed="false" aria-controls="v-table" title="Funding table" aria-label="Funding table"><svg aria-hidden="true" class="icon ledger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18m-12 0v12m0-6h12"/></svg></button>
+  </div></div>
+  <div class="board-kpis">
+    <div><span>Requested</span><strong>$250,000</strong></div>
+    <div><span>Approved</span><strong>$175,000</strong></div>
+    <div><span>In review</span><strong>$75,000</strong></div>
+  </div>
+  <div class="graphs"><div class="graph" id="v-trend" role="group" aria-label="Between May 4 and 13, cumulative requests increased from $15,000 to $250,000. Approvals climbed from zero to $175,000.">
+ <div class="rules" aria-hidden="true"><span>$250k</span><span>$200k</span><span>$150k</span><span>$100k</span><span>$50k</span><span>$0</span></div>
+ <div class="lines">
+ <svg viewBox="0 0 504 180" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="tone0" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--navy)" stop-opacity="0.16"/><stop offset="1" stop-color="var(--navy)" stop-opacity=".01"/></linearGradient></defs>
+  <path fill="url(#tone0)" d="M0 169.2 C24 162.23999999999998 48 155.28 72 148.32 C96 141.35999999999999 120 134.16 144 127.44 C168 120.72 192 117.84 216 108 C240 98.16 264 81 288 68.4 C312 55.800000000000004 336 43.800000000000004 360 32.400000000000006 C384 21.000000000000007 408 0 432 0 C456 0 480 0 504 0 L504 180H0Z"/>
+  <path fill="none" vector-effect="non-scaling-stroke" stroke="var(--navy)" stroke-width="2.55" stroke-linecap="round" d="M0 169.2 C24 162.23999999999998 48 155.28 72 148.32 C96 141.35999999999999 120 134.16 144 127.44 C168 120.72 192 117.84 216 108 C240 98.16 264 81 288 68.4 C312 55.800000000000004 336 43.800000000000004 360 32.400000000000006 C384 21.000000000000007 408 0 432 0 C456 0 480 0 504 0"/><defs><linearGradient id="tone1" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--maroon)" stop-opacity="0.16"/><stop offset="1" stop-color="var(--maroon)" stop-opacity=".01"/></linearGradient></defs>
+  <path fill="url(#tone1)" d="M0 180 C24 176.4 48 174.48 72 169.2 C96 163.92 120 153.84 144 148.32 C168 142.79999999999998 192 142.79999999999998 216 136.07999999999998 C240 129.35999999999999 264 116.28 288 108 C312 99.72 336 93 360 86.4 C384 79.80000000000001 408 73.80000000000001 432 68.4 C456 63.00000000000001 480 58.800000000000004 504 54 L504 180H0Z"/>
+  <path fill="none" vector-effect="non-scaling-stroke" stroke="var(--maroon)" stroke-width="2.55" stroke-linecap="round" d="M0 180 C24 176.4 48 174.48 72 169.2 C96 163.92 120 153.84 144 148.32 C168 142.79999999999998 192 142.79999999999998 216 136.07999999999998 C240 129.35999999999999 264 116.28 288 108 C312 99.72 336 93 360 86.4 C384 79.80000000000001 408 73.80000000000001 432 68.4 C456 63.00000000000001 480 58.800000000000004 504 54"/></svg>
+  <button type="button" class="point" aria-label="May 4, requested $15,000, approved $0" style="left:0%;--a:6%;--b:0%"><b></b><i></i><span class="hover-data" aria-hidden="true">May 4<br>Requested $<strong>15,000</strong><br>Approved $<strong>0</strong></span></button><button type="button" class="point" aria-label="May 5, requested $44,000, approved $15,000" style="left:14.285714285714286%;--a:17.6%;--b:6%"><b></b><i></i><span class="hover-data" aria-hidden="true">May 5<br>Requested $<strong>44,000</strong><br>Approved $<strong>15,000</strong></span></button><button type="button" class="point" aria-label="May 6, requested $73,000, approved $44,000" style="left:28.571428571428573%;--a:29.200000000000003%;--b:17.6%"><b></b><i></i><span class="hover-data" aria-hidden="true">May 6<br>Requested $<strong>73,000</strong><br>Approved $<strong>44,000</strong></span></button><button type="button" class="point" aria-label="May 7, requested $100,000, approved $61,000" style="left:42.857142857142854%;--a:40%;--b:24.400000000000002%"><b></b><i></i><span class="hover-data" aria-hidden="true">May 7<br>Requested $<strong>100,000</strong><br>Approved $<strong>61,000</strong></span></button><button type="button" class="point" aria-label="May 8, requested $155,000, approved $100,000" style="left:57.142857142857146%;--a:62%;--b:40%"><b></b><i></i><span class="hover-data" aria-hidden="true">May 8<br>Requested $<strong>155,000</strong><br>Approved $<strong>100,000</strong></span></button><button type="button" class="point" aria-label="May 11, requested $205,000, approved $130,000" style="left:71.42857142857143%;--a:82%;--b:52%"><b></b><i></i><span class="hover-data" aria-hidden="true">May 11<br>Requested $<strong>205,000</strong><br>Approved $<strong>130,000</strong></span></button><button type="button" class="point" aria-label="May 12, requested $250,000, approved $155,000" style="left:85.71428571428571%;--a:100%;--b:62%"><b></b><i></i><span class="hover-data" aria-hidden="true">May 12<br>Requested $<strong>250,000</strong><br>Approved $<strong>155,000</strong></span></button><button type="button" class="point" aria-label="May 13, requested $250,000, approved $175,000" style="left:100%;--a:100%;--b:70%"><b></b><i></i><span class="hover-data" aria-hidden="true">May 13<br>Requested $<strong>250,000</strong><br>Approved $<strong>175,000</strong></span></button>
+ </div>
+ <div class="dates" aria-hidden="true"><span style="left:0%">May 4</span><span style="left:14.285714285714286%">May 5</span><span style="left:28.571428571428573%">May 6</span><span style="left:42.857142857142854%">May 7</span><span style="left:57.142857142857146%">May 8</span><span style="left:71.42857142857143%">May 11</span><span style="left:85.71428571428571%">May 12</span><span style="left:100%">May 13</span></div>
+</div><div class="graph category-graph" id="v-bars" role="img" aria-label="Requests and approvals by category. Training $125,000 and $80,000. Equipment $85,000 and $55,000. Travel $40,000 and $40,000." hidden>
+ <div class="rules" aria-hidden="true"><span>$150k</span><span>$120k</span><span>$90k</span><span>$60k</span><span>$30k</span><span>$0</span></div>
+ <div class="lines"><div class="barset"><i style="height:83.33333333333333%"><span>$125k</span></i><i style="height:53.333333333333336%"><span>$80k</span></i><strong>Training</strong></div><div class="barset"><i style="height:56.666666666666664%"><span>$85k</span></i><i style="height:36.666666666666664%"><span>$55k</span></i><strong>Equipment</strong></div><div class="barset"><i style="height:26.666666666666668%"><span>$40k</span></i><i style="height:26.666666666666668%"><span>$40k</span></i><strong>Travel</strong></div></div>
+</div><div id="v-table" class="sample-table" hidden><table><caption class="visually-hidden">Requests by category</caption><thead><tr><th>Category</th><th>Requested</th><th>Approved</th></tr></thead><tbody><tr><th>Training</th><td>$125,000</td><td>$80,000</td></tr><tr><th>Equipment</th><td>$85,000</td><td>$55,000</td></tr><tr><th>Travel</th><td>$40,000</td><td>$40,000</td></tr></tbody></table></div></div>
+  <div class="legend"><span>Requested</span><span>Approved</span><span class="count">12 requests</span></div>
+  </div>
+</div></div>
+   </div>
+</section>
+<div class="microsoft"><div class="wrap integrations"><span class="mono">Works with</span><span class="ms-logo"><svg data-app="Teams" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><defs><mask id="dg-office-teams"><rect width="40" height="40" fill="white"/><rect x=".25" y="9.75" width="21.5" height="21.5" rx="2.9" fill="black"/></mask></defs><g mask="url(#dg-office-teams)"><circle cx="33.5" cy="10.25" r="4.15" opacity=".68"/><circle cx="21.75" cy="7.85" r="5.85" opacity=".87"/><path d="M28.6 16h8.6c1.15 0 1.8.7 1.8 1.75V26a6.7 6.7 0 0 1-8.05 6.55 12.2 12.2 0 0 0 .9-4.8V18.2c0-1.1-.55-1.85-1.2-2.2Z" opacity=".57"/><path d="M11.5 17.95c0-1.1.9-1.95 2-1.95h15c1.1 0 2 .85 2 1.95v10.3a9.5 9.5 0 0 1-19 0Z" opacity=".79"/></g><path fill-rule="evenodd" d="M3 11h15.75a1.75 1.75 0 0 1 1.75 1.75v15.5A1.75 1.75 0 0 1 18.75 30H3a1.75 1.75 0 0 1-1.75-1.75v-15.5A1.75 1.75 0 0 1 3 11ZM5.5 14.9v2.3h3.95v9h2.85v-9h3.95v-2.3Z"/></svg>Microsoft Teams</span><span class="ms-logo"><svg data-app="SharePoint" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><defs><mask id="dg-office-sharepoint"><rect width="40" height="40" fill="white"/><rect x=".25" y="9.25" width="21.5" height="21.5" rx="2.9" fill="black"/></mask></defs><g mask="url(#dg-office-sharepoint)"><circle cx="20.5" cy="12.2" r="10.8" opacity=".82"/><circle cx="29.5" cy="21.2" r="9.5" opacity=".59"/><circle cx="21.5" cy="30.4" r="8.2" opacity=".77"/></g><path fill-rule="evenodd" d="M3 10.5h15.75a1.75 1.75 0 0 1 1.75 1.75v15.5a1.75 1.75 0 0 1-1.75 1.75H3a1.75 1.75 0 0 1-1.75-1.75v-15.5A1.75 1.75 0 0 1 3 10.5Zm11.8 4.1c-.95-.5-2.2-.78-3.62-.78-2.86 0-4.82 1.4-4.82 3.63 0 1.93 1.25 2.86 3.57 3.83 1.9.77 2.55 1.12 2.55 1.89 0 .74-.7 1.16-2.03 1.16-1.4 0-2.79-.51-4.08-1.43v2.64c1.07.6 2.54.91 4.11.91 3.04 0 4.88-1.35 4.88-3.66 0-1.83-1.2-2.9-3.76-3.93-1.8-.73-2.4-1.08-2.4-1.8 0-.68.68-1.11 1.93-1.11 1.27 0 2.62.42 3.67 1.13Z"/></svg>SharePoint</span><span class="ms-logo"><svg data-app="Excel" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M11 9.25V5a2 2 0 0 1 2-2h11v6.25Z" opacity=".76"/><path d="M24 3h12a2 2 0 0 1 2 2v6.5H24Z" opacity=".95"/><path d="M21.75 9.25H24V20h-2.25v-7.75a3 3 0 0 0-3-3Z" opacity=".6"/><path d="M24 11.5h14V20H24Z" opacity=".77"/><path d="M21.75 20H24v10.75h-5.25a3 3 0 0 0 3-3Z" opacity=".44"/><path d="M24 20h14v8.5H24Z" opacity=".6"/><path d="M24 28.5h14V35a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2v-4.25h13Z" opacity=".41"/><path fill-rule="evenodd" d="M3 10.5h15.75a1.75 1.75 0 0 1 1.75 1.75v15.5a1.75 1.75 0 0 1-1.75 1.75H3a1.75 1.75 0 0 1-1.75-1.75v-15.5A1.75 1.75 0 0 1 3 10.5Zm2.55 3.65L9.15 20l-3.84 5.85h3.21l2.4-4.28 2.42 4.28h3.14l-3.77-5.94 3.66-5.76h-3.01l-2.34 4.07-2.23-4.07Z"/></svg>Excel</span><span class="ms-logo"><svg data-app="PowerPoint" xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><defs><mask id="dg-office-powerpoint"><rect width="40" height="40" fill="white"/><rect x=".25" y="9.25" width="21.5" height="21.5" rx="2.9" fill="black"/></mask></defs><g mask="url(#dg-office-powerpoint)"><path d="M22 20H5A17 17 0 0 1 22 3Z" opacity=".74"/><path d="M22 20V3a17 17 0 0 1 17 17Z" opacity=".95"/><path d="M5 20h34a17 17 0 0 1-34 0Z" opacity=".56"/></g><path fill-rule="evenodd" d="M3 10.5h15.75a1.75 1.75 0 0 1 1.75 1.75v15.5a1.75 1.75 0 0 1-1.75 1.75H3a1.75 1.75 0 0 1-1.75-1.75v-15.5A1.75 1.75 0 0 1 3 10.5Zm4 3.6v11.8h2.8v-4h1.82c2.98 0 4.81-1.62 4.81-4 0-2.47-1.66-3.8-4.78-3.8Zm2.8 2.17h1.79c1.26 0 1.99.58 1.99 1.72 0 1.16-.76 1.79-2.03 1.79H9.8Z"/></svg>PowerPoint</span></div></div>
+<section id="platform" class="space">
+<div class="wrap split demo-layout" id="demo">
+  <div class="demo-copy">
+    <div class="label">Deleg8 in action</div>
+    <h2 class="tagline">Mission objectives change - use an app that changes with them</h2>
+    <p class="lead">Twelve teams have submitted funding requests. Now the director wants to know what’s at risk if each request goes unfunded.</p>
+    <p>Add the question to the active data call. Deleg8 keeps the original answers and approval history so teams can focus on what changed.</p>
+    <a class="under" href="./deleg8.html">View platform capabilities</a>
+  </div>
+  <div class="demo-shell" role="region" aria-label="Interactive Deleg8 example">
+    <div class="demo-top"><span class="app-logo" role="img" aria-label="Deleg8">
+  <svg class="shield" viewBox="286 48 228 261" aria-hidden="true"><image href="./deleg8.webp" width="800" height="538"/></svg>
+  <svg class="logotype" viewBox="211 311 378 122" aria-hidden="true"><image href="./deleg8.webp" width="800" height="538"/></svg>
+</span><span>Interactive demo</span></div>
+    <div class="demo-content">
+      <div class="demo-title"><h3>Quarterly budget</h3><span class="sample">Sample data</span></div>
+      <div class="stats"><div><span>Requested</span><b>$250,000</b></div><div><span>Requests</span><b>12</b></div><div><span>Approved</span><b id="approved">10</b></div><div><span id="review-label">In review</span><b id="review">2</b></div></div>
+      <div class="progress-line"><i></i></div>
+      <div class="demo-body" id="demo-body" aria-live="polite"></div>
+    </div>
+    <noscript><p>Enable JavaScript to try changing this drill.</p></noscript>
+  </div>
 </div>
-
-<main id="main">
-
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="container">
-      <div>
-        <a class="flag" href="#performance">
-          <span class="pill">NEW</span>
-          <span><b>CLEAR</b> — civilian pay analytics for the entire Air Force</span>
-          <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <h1>Accelerating<br>Mission Insight<span class="dot">.</span></h1>
-        <p class="lede">We turn fragmented federal data into secure, audit-ready insight that supports PPBE, oversight, and day-to-day mission decisions — <strong>in weeks, not years.</strong></p>
-        <div class="hero-ctas">
-          <a class="btn btn-solid" href="mailto:info@domanigroup.ai?subject=Discovery%20Call%20with%20Domani%20Group">Schedule a discovery call</a>
-          <a class="btn btn-ghost" href="#performance">View past performance</a>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="panel-head">
-          <span class="live"><span class="live-dot"></span>CLEAR · CIVILIAN LABOR EXECUTION</span>
-          <span>FY26 · ILLUSTRATIVE</span>
-        </div>
-        <div class="panel-chart">
-          <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrative CLEAR readout: civilian pay execution tracking against plan across the fiscal year, currently 74.2 percent obligated">
-            <defs>
-              <linearGradient id="execgrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#6B1836" stop-opacity="0.14"/>
-                <stop offset="100%" stop-color="#6B1836" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <g class="chart-grid">
-              <line x1="40" y1="20" x2="620" y2="20"/>
-              <line x1="40" y1="80" x2="620" y2="80"/>
-              <line x1="40" y1="140" x2="620" y2="140"/>
-              <line x1="40" y1="200" x2="620" y2="200"/>
-              <line x1="40" y1="260" x2="620" y2="260"/>
-            </g>
-            <g class="chart-axis" text-anchor="middle">
-              <text x="40" y="282">OCT</text><text x="93" y="282">NOV</text>
-              <text x="145" y="282">DEC</text><text x="198" y="282">JAN</text>
-              <text x="251" y="282">FEB</text><text x="303" y="282">MAR</text>
-              <text x="356" y="282">APR</text><text x="409" y="282">MAY</text>
-              <text x="461" y="282">JUN</text><text x="514" y="282">JUL</text>
-              <text x="567" y="282">AUG</text><text x="620" y="282">SEP</text>
-            </g>
-            <g class="chart-axis" text-anchor="end">
-              <text x="34" y="24">100</text><text x="34" y="144">50</text><text x="34" y="264">0</text>
-            </g>
-            <path class="chart-fill" d="M40 250.4 L93 238.4 L145 221.6 L198 200 L251 180.8 L303 159.2 L356 137.6 L409 118.4 L461 99.2 L514 81.9 L514 260 L40 260 Z"/>
-            <line class="chart-today" x1="514" y1="20" x2="514" y2="260"/>
-            <text class="chart-today-label" x="520" y="32">FYTD</text>
-            <path class="chart-plan" d="M40 240 L620 20"/>
-            <text class="chart-plan-label" x="618" y="14" text-anchor="end">PLAN</text>
-            <path class="chart-exec" d="M40 250.4 L93 238.4 L145 221.6 L198 200 L251 180.8 L303 159.2 L356 137.6 L409 118.4 L461 99.2 L514 81.9"/>
-            <circle class="chart-endpoint" cx="514" cy="81.9" r="4.5"/>
-            <text class="chart-endlabel" x="524" y="78">74.2%</text>
-          </svg>
-        </div>
-        <div class="panel-stats">
-          <div><small>OBLIGATED</small><strong>74.2%</strong></div>
-          <div><small>VS PLAN</small><strong>−9.1 pts</strong></div>
-          <div><small>SCOPE</small><strong>Air Force–wide</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROOF -->
-  <section class="proof reveal">
-    <div class="container">
-      <span class="proof-label">Trusted across the Department of Defense</span>
-      <div class="proof-names">
-        <span class="first">SAF/FM · Secretary of the Air Force</span>
-        <span>Space Systems Command</span>
-        <span>Air Education &amp; Training Command</span>
-        <span>Joint Directed Energy Transition Office</span>
-        <span>Combatant Commands</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- CAPABILITIES -->
-  <section class="section" id="capabilities">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Capabilities</p>
-        <h2 class="title">What we deliver</h2>
-        <p>Four disciplines, one outcome: data your leaders can act on — and defend under audit and congressional scrutiny.</p>
-      </div>
-      <div class="cap-grid">
-        <article class="card reveal">
-          <span class="chip" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M6.6 7.6 L10.6 16.2 M17.4 7.6 L13.4 16.2 M7.2 6 H16.8"/></svg></span>
-          <h3>Data Engineering &amp; Integration</h3>
-          <p>We design and automate secure, compliant data pipelines that connect legacy systems, ERPs, and mission platforms into a single, auditable source of truth — ready for dashboards, AI, and oversight reviews.</p>
-          <span class="card-tags">PIPELINES · ERP · AUDIT TRAIL</span>
-        </article>
-        <article class="card reveal">
-          <span class="chip" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><circle cx="4.5" cy="12" r="1.8"/><circle cx="19.5" cy="12" r="1.8"/><circle cx="8" cy="19.5" r="1.8"/><circle cx="16" cy="19.5" r="1.8"/><path d="M10.8 5.6 L5.6 10.8 M13.2 5.6 L18.4 10.8 M5.4 13.6 L7.2 17.9 M18.6 13.6 L16.8 17.9 M9.8 19.5 H14.2"/></svg></span>
-          <h3>AI / Machine Learning</h3>
-          <p>We apply explainable AI and machine learning to federal data to detect risk, forecast outcomes, and support defensible, evidence-based decisions that stand up to audit and congressional scrutiny.</p>
-          <span class="card-tags">EXPLAINABLE · DEFENSIBLE</span>
-        </article>
-        <article class="card reveal">
-          <span class="chip" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M5.5 18.5 L7 16.5 L9 17.5"/></svg></span>
-          <h3>Decision-Ready Dashboards</h3>
-          <p>We build role-based, CAC-enabled dashboards that surface mission-critical KPIs, drill-downs, and trends leaders need for real-time situational awareness, oversight, and rapid course-correction.</p>
-          <span class="card-tags">ROLE-BASED · CAC-ENABLED</span>
-        </article>
-        <article class="card reveal">
-          <span class="chip" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 H21 M3 20 V4"/><path d="M3 16 L8 12 L12 14 L20 6"/><path d="M16.5 6 H20 V9.5"/></svg></span>
-          <h3>Cost &amp; Financial Modeling</h3>
-          <p>We develop transparent, auditable cost and financial models that quantify trade-offs, support PPBE and budget justification, and strengthen visible stewardship of taxpayer dollars.</p>
-          <span class="card-tags">PPBE · BUDGET JUSTIFICATION</span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- APPROACH -->
-  <section class="section approach" id="approach">
-    <div class="container">
-      <div class="approach-grid">
-        <div class="reveal">
-          <p class="eyebrow">Why Domani</p>
-          <h2 class="title">The disrupter your mission needs</h2>
-          <ul class="checklist">
-            <li><svg class="ck" aria-hidden="true"><use href="#check"/></svg>Speed-to-solution that outpaces traditional Beltway contractors</li>
-            <li><svg class="ck" aria-hidden="true"><use href="#check"/></svg>Deep mission understanding from former uniformed and civilian financial leaders</li>
-            <li><svg class="ck" aria-hidden="true"><use href="#check"/></svg>100% U.S.-based, cleared American talent</li>
-            <li><svg class="ck" aria-hidden="true"><use href="#check"/></svg>Proven delivery on classified networks</li>
-            <li><svg class="ck" aria-hidden="true"><use href="#check"/></svg>Measured by mission outcomes, not level-of-effort hours</li>
-          </ul>
-        </div>
-        <div class="reveal">
-          <p class="eyebrow lane-label">How an engagement runs</p>
-          <div class="timeline">
-            <div class="step">
-              <div class="step-meta"><span class="num">01</span><span class="wk">WEEK 1</span></div>
-              <h4>Discover</h4>
-              <p>A focused discovery sprint maps your data terrain, stakeholders, and the decision that matters most — then defines what "done" looks like.</p>
-            </div>
-            <div class="step">
-              <div class="step-meta"><span class="num">02</span><span class="wk">WEEKS 2–4</span></div>
-              <h4>Prove</h4>
-              <p>A working prototype on your real data — not slideware — in front of the decision-makers who will use it.</p>
-            </div>
-            <div class="step">
-              <div class="step-meta"><span class="num">03</span><span class="wk">WEEK 5+</span></div>
-              <h4>Deliver</h4>
-              <p>Hardened, documented, audit-ready delivery on your network, with your team trained to own and extend it.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PAST PERFORMANCE -->
-  <section class="section" id="performance">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Past Performance</p>
-        <h2 class="title">Proven mission impact</h2>
-        <p>Delivered for commands where the stakes — and the scrutiny — are highest.</p>
-      </div>
-
-      <div class="flagship reveal">
-        <div class="flagship-inner">
-          <div>
-            <span class="fs-eyebrow"><span class="pill">FLAGSHIP</span> Latest delivery</span>
-            <h3>CLEAR — <em>Civilian Labor Execution Analytics &amp; Resourcing</em></h3>
-            <p class="fs-body">Built and delivered by Domani for SAF/FM, CLEAR unifies labor, funding, and execution data into one authoritative, audit-ready picture of civilian pay across the entire U.S. Air Force.</p>
-          </div>
-          <dl class="fs-spec">
-            <div><dt>CUSTOMER</dt><dd>Secretary of the Air Force — Financial Management (SAF/FM)</dd></div>
-            <div><dt>SCOPE</dt><dd>Entire U.S. Air Force</dd></div>
-            <div><dt>DOMAIN</dt><dd>Civilian pay execution &amp; resourcing</dd></div>
-            <div><dt>STATUS</dt><dd>Delivered · In operation</dd></div>
-          </dl>
-        </div>
-      </div>
-
-      <div class="perf-grid">
-        <article class="perf reveal">
-          <span class="perf-tag">Civilian Pay Analytics</span>
-          <h3>Space Systems Command</h3>
-          <p>Developed advanced data analysis and forecasting models for the civilian pay program, improving visibility into execution and out-year requirements.</p>
-        </article>
-        <article class="perf reveal">
-          <span class="perf-tag">Status of Funds</span>
-          <h3>Air Education &amp; Training Command</h3>
-          <p>Architected enterprise Status-of-Funds dashboards used to brief a three-star MAJCOM commander on obligation and execution performance.</p>
-        </article>
-        <article class="perf reveal">
-          <span class="perf-tag">Data Integration</span>
-          <h3>Joint Directed Energy Transition Office</h3>
-          <p>Integrated workflow and general ledger data, creating a shared view that connected program managers and financial managers on cost, schedule, and performance.</p>
-        </article>
-        <article class="perf reveal">
-          <span class="perf-tag">Cost Modeling</span>
-          <h3>Joint Combatant Commands</h3>
-          <p>Built reusable cost models for multi-customer, multi-year programs, enabling consistent, defensible estimates across Combatant Commands and stakeholders.</p>
-        </article>
-      </div>
-
-      <div class="readiness reveal">
-        <div>
-          <p class="eyebrow">Readiness</p>
-          <h3><b>100% of core staff</b> hold active Secret or TS/SCI clearances.</h3>
-        </div>
-        <p class="r-note">Multiple agency-specific contract vehicles are available for rapid obligation — so your mission gets moving in days, not procurement cycles.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- LEADERSHIP -->
-  <section class="section lead" id="leadership">
-    <div class="container">
-      <div class="lead-grid">
-        <div class="reveal">
-          <div class="lead-photo" id="leadPhoto">
-            <img src="ceo-photo.jpg" alt="Joseph Sysko, Founder and CEO of Domani Group" loading="lazy" onerror="document.getElementById('leadPhoto').classList.add('noimg');this.remove();">
-            <span class="fallback" aria-hidden="true">JS</span>
-          </div>
-          <h3 class="lead-name">Joseph Sysko</h3>
-          <p class="lead-title">Founder &amp; Chief Executive Officer</p>
-        </div>
-        <div class="lead-bio reveal">
-          <p class="eyebrow">Leadership</p>
-          <p>Joseph Sysko founded Domani Group to turn complex federal data into decisive mission and business advantages. A results-oriented leader with a blend of <strong>military precision and private-sector agility</strong>, he specializes in data analytics, business intelligence, digital transformation, and decision-support systems for government clients.</p>
-          <p>His career spans high-stakes financial management and advanced analytics for the <strong>U.S. Air Force</strong> and the <strong>National Guard Bureau</strong> — overseeing multi-billion-dollar portfolios — alongside top-tier consulting engagements supporting senior leaders. Throughout, he has built and led cross-functional teams that deliver mission-critical insights, streamline operations, and drive measurable, documented outcomes.</p>
-          <p>At Domani Group, Joe remains hands-on — partnering with executives, operators, and analysts to harness the full power of their data, enabling smarter decisions, greater efficiency, and a durable competitive edge.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="container reveal">
-      <p class="eyebrow">Contact</p>
-      <h2>Let's tackle your hardest data problem.</h2>
-      <p class="sub">Whether you're a federal requirement owner or an industry partner looking to team, we build secure, compliant data solutions that move at the speed of mission.</p>
-      <div class="contact-ctas">
-        <a class="btn btn-light" href="mailto:info@domanigroup.ai?subject=Discovery%20Call%20with%20Domani%20Group">Schedule a discovery call</a>
-      </div>
-      <br>
-      <a class="contact-mail" href="mailto:info@domanigroup.ai">info@domanigroup.ai</a>
-    </div>
-  </section>
-
-</main>
-
+</section>
+<section class="record" id="past-performance"><div class="wrap split">
+  <div><div class="label">Past performance</div>
+  <h2>CLEAR</h2>
+  <p>Domani Group built CLEAR for the U.S. Air Force. Financial managers can now see how civilian payroll spending compares with available funding across the service.</p>
+  <a class="btn outline" href="./past-performance.html">View past performance</a></div>
+  <div class="clear-graphic" role="img" aria-label="CLEAR combines civilian labor, available funding, and execution records into one view of civilian pay.">
+   <div class="source-stack">
+   <span><svg aria-hidden="true" class="icon team" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m1-17a4 4 0 0 1 0 8m0 2a6 6 0 0 1 5 6"/></svg>Civilian labor</span><span><svg aria-hidden="true" class="icon ledger" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18m-12 0v12m0-6h12"/></svg>Funding</span><span><svg aria-hidden="true" class="icon chart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h17M9 15V9m5 6V5m5 10v-4"/></svg>Execution</span></div>
+   <svg class="join" viewBox="0 0 160 210" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="white" stroke-opacity=".66" stroke-width="1.5" d="M0 5H28C87 5 66 105 120 105H160M0 105H120M0 205H28C87 205 66 105 120 105"/><circle cx="120" cy="105" r="6" fill="white" /></svg>
+   <div class="source-total"><svg aria-hidden="true" class="icon database" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3.6"/><path d="M4 6v12a8 3.6 0 0 0 16 0V6M4 12a8 3.6 0 0 0 16 0"/></svg><b>CLEAR</b><span>Civilian pay</span></div>
+</div>
+</div></section>
+<section class="space" id="capabilities"><div class="wrap split service-layout">
+    <div><div class="label">Capabilities</div><h2>Data and analytics services</h2><p class="lead">Domani Group connects financial systems, builds forecasting models, and gives leaders a way to check the numbers behind a decision.</p><a class="under" href="./company.html#contracting">Contracting information</a></div>
+    <div class="cap-list"><details open><summary><svg aria-hidden="true" class="icon database" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3.6"/><path d="M4 6v12a8 3.6 0 0 0 16 0V6M4 12a8 3.6 0 0 0 16 0"/></svg><span>Data engineering and integration</span><svg aria-hidden="true" class="icon plus" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="detail-body"><p>Connect program records, financial systems, and spreadsheets so analysts can trace a number back to its source. For the Joint Directed Energy Transition Office, Domani joined workflow records with general ledger data.</p></div></details><details ><summary><svg aria-hidden="true" class="icon ledger" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18m-12 0v12m0-6h12"/></svg><span>Financial and cost modeling</span><svg aria-hidden="true" class="icon plus" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="detail-body"><p>Model staffing costs, funding alternatives, and out-year requirements. Our work ranges from civilian pay forecasts for Space Systems Command to multi-year cost estimates across combatant commands.</p></div></details><details ><summary><svg aria-hidden="true" class="icon chart" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h17M9 15V9m5 6V5m5 10v-4"/></svg><span>Dashboards and reporting</span><svg aria-hidden="true" class="icon plus" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="detail-body"><p>Build Power BI dashboards for executives and analysts. Leaders can monitor obligations against plan, while analysts can examine the transactions behind a variance.</p></div></details><details ><summary><svg aria-hidden="true" class="icon network" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M9 6h6m2 3-4 6M7 9l4 6"/></svg><span>AI and machine learning</span><svg aria-hidden="true" class="icon plus" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="detail-body"><p>Identify patterns in execution data, flag unusual transactions for review, and forecast resource needs. We work with the people who own the decision to test model outputs and document assumptions.</p></div></details></div>
+  </div></section><section class="cta" id="contact">
+  <div class="wrap"><div><div class="label">Request a demo</div><h2>Bring us your next data call</h2><p>Walk through a sample workflow with the team behind Deleg8.</p></div><a class="btn " href="mailto:info@domanigroup.ai?subject=Deleg8%20demonstration" data-open="demo" aria-haspopup="dialog">Request a demo</a></div>
+</section></main>
 <footer>
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <img src="logo-full.png" alt="Domani Group" width="340" height="304" loading="lazy">
-        <p>Mission-focused data and analytics for federal decision-makers. Secure, audit-ready, and built at the speed of mission.</p>
-      </div>
-      <div class="foot-col">
-        <h5>Navigate</h5>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#approach">Approach</a>
-        <a href="#performance">Past Performance</a>
-        <a href="#leadership">Leadership</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <div class="foot-col">
-        <h5>Company</h5>
-        <a href="mailto:info@domanigroup.ai">info@domanigroup.ai</a>
-        <p class="mono">CAGE 07B65<br>UEI ELPXG3MZPMG3</p>
-      </div>
+  <div class="wrap">
+    <div class="foot-main">
+      <div class="foot-brand"><a class="brand" href="./" aria-label="Domani Group home"><img src="./logo-mark.png" width="240" height="133" alt=""><span>Domani <em>Group</em></span></a><a class="email" href="mailto:info@domanigroup.ai">info@domanigroup.ai</a></div>
+      <div><h3>Deleg8</h3><a href="./deleg8.html">Software overview</a><a href="./deleg8.html#financial">Financial drills</a><a href="./#demo">Interactive demo</a><a href="./Deleg8_Product_Brochure.pdf?v=bb29235031">Product brochure</a></div>
+      <div><h3>Domani Group</h3><a href="./#capabilities">Capabilities</a><a href="./past-performance.html">Past performance</a><a href="./company.html">Company</a><a href="./company.html#contracting">Contracting</a><a href="./Domani_Group_Capability_Statement.pdf?v=a1f10e3f4c">Capability statement</a></div>
+      <div><h3>Get in touch</h3><a href="mailto:info@domanigroup.ai?subject=Deleg8%20demonstration" aria-haspopup="dialog" data-open="demo">Request a demo</a><a href="mailto:info@domanigroup.ai?subject=Teaming%20and%20contracting" aria-haspopup="dialog" data-open="partner">Partner with us</a><a href="mailto:info@domanigroup.ai?subject=General%20inquiry" aria-haspopup="dialog" data-open="contact">General inquiries</a></div>
     </div>
-    <div class="foot-bottom">
-      <span>© <span id="year">2026</span> DOMANI GROUP. ALL RIGHTS RESERVED.</span>
-      <span>SERVING THE FEDERAL MISSION</span>
-    </div>
+    <div class="foot-bottom"><span>© 2026 Domani Group LLC</span><div><span>CAGE <b>07B65</b></span><span>UEI <b>ELPXG3MZPMG3</b></span></div></div>
   </div>
 </footer>
-
-<script>
-(function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  var burger = document.querySelector('.burger'), body = document.body;
-  burger.addEventListener('click', function(){
-    var open = body.classList.toggle('menu-open');
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  document.querySelectorAll('.mobile-menu a').forEach(function(a){
-    a.addEventListener('click', function(){ body.classList.remove('menu-open'); burger.setAttribute('aria-expanded','false'); });
-  });
-
-  var nav = document.querySelector('.nav');
-  window.addEventListener('scroll', function(){ nav.classList.toggle('scrolled', window.scrollY > 8); }, {passive:true});
-
-  var panel = document.querySelector('.panel');
-  var exec = document.querySelector('.chart-exec');
-  var execLen = exec.getTotalLength();
-  if (!reduce){ exec.style.strokeDasharray = execLen; exec.style.strokeDashoffset = execLen; }
-  function drawChart(){ panel.classList.add('drawn'); exec.style.strokeDashoffset = '0'; }
-
-  var revealed = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduce){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {threshold:.14});
-    revealed.forEach(function(el){ io.observe(el); });
-    var chartIO = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting){ setTimeout(drawChart, 300); chartIO.unobserve(e.target); } });
-    }, {threshold:.3});
-    chartIO.observe(panel);
-  } else {
-    revealed.forEach(function(el){ el.classList.add('in'); });
-    exec.style.strokeDashoffset = '0'; panel.classList.add('drawn');
-  }
-})();
-</script>
-</body>
-</html>
+<dialog id="cinema" aria-labelledby="film-title">
+   <div class="film-head"><h2 id="film-title">Deleg8 <span>Mission objectives change - use an app that changes with them</span></h2><button class="close-dialog" aria-label="Close video"><svg aria-hidden="true" class="icon close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+   <video preload="none" playsinline controls poster="./overview.png?v=a499d4dae8">
+      <source src="./deleg8.mp4?v=0e73a3d3e7" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="./deleg8.vtt?v=9afa406ca6" default>
+   </video>
+   <div class="film-foot"><a href="./deleg8.mp4?v=0e73a3d3e7" download>Download video</a><a href="mailto:info@domanigroup.ai?subject=Deleg8%20demonstration" aria-haspopup="dialog" data-open="demo">Request a demo</a></div>
+</dialog>
+<dialog class="inquiry" id="contact-form" aria-labelledby="inquiry-title">
+  <button class="close-dialog" type="button" aria-label="Close contact form"><svg aria-hidden="true" class="icon close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  <div class="label">Domani Group</div>
+  <h2 id="inquiry-title">Request a demo</h2>
+  <p class="inquiry-intro">Tell us what you’d like to see. Your email app will open with a draft for you to review and send.</p>
+  <form id="draft">
+    <label>Topic
+      <span class="select-wrap"><select name="topic" id="topic">
+         <option value="demo">Deleg8 demonstration</option>
+         <option value="finance">Financial drills demonstration</option>
+         <option value="partner">Teaming and contracting</option>
+         <option value="contact">General inquiry</option>
+      </select><svg aria-hidden="true" class="icon down" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </label>
+    <div class="pair">
+      <label>Name<input name="name" maxlength="80" autocomplete="name" placeholder="Your name"></label>
+      <label>Organization<input name="org" maxlength="100" autocomplete="organization" placeholder="Agency or company"></label>
+    </div>
+    <label>Message<textarea rows="3" name="message" maxlength="700" placeholder="What workflow would you like to discuss?"></textarea></label>
+    <p class="notice">Use unclassified, publicly releasable information only.</p>
+    <div class="form-actions"><button class="btn dark" type="submit"><svg aria-hidden="true" class="icon mail" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Open email draft</button><button class="copy" type="button" data-copy><svg aria-hidden="true" class="icon copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V4q0-1 1-1h12v1"/></svg>Copy inquiry</button></div>
+    <div class="confirmation" role="status"></div>
+    <textarea class="copy-fallback" aria-label="Inquiry to copy" readonly hidden rows="6"></textarea>
+  </form>
+  <div class="direct">Email us directly at <a href="mailto:info@domanigroup.ai">info@domanigroup.ai</a></div>
+</dialog>
+</body></html>

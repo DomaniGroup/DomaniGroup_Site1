@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://domanigroup.ai/sitemap.xml
